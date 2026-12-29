@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven Kings - Perdizes (SP) | Burger de Realeza. Alma Medieval.</title>
+    <meta name="description" content="Seven Kings em Perdizes, São Paulo. Avaliação 4,7 estrelas no Google (729 avaliações). Hambúrgueres artesanais, Camemburger, Ragnar, rock clássico e atmosfera medieval.">
+
+    <!-- Google Fonts: Oswald (Display headlines) & Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Oswald', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0b0b0c',
+                        surface: '#121214',
+                        hairline: '#232326',
+                        royal: '#f5c518',
+                        royalHover: '#facc15',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b0b0c;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
+
+        /* Marquee Infinito */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 24s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Selo Circular Giratório */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 18s linear infinite;
+        }
+
+        /* Texto Vazado (Hollow Outline) do Banner Inferior */
+        .text-outline-dark {
+            -webkit-text-stroke: 2px #0b0b0c;
+            color: transparent;
+        }
+        @media (min-width: 768px) {
+            .text-outline-dark {
+                -webkit-text-stroke: 3px #0b0b0c;
+            }
+        }
+
+        /* Grade Arquitetônica do Mapa */
+        .arch-grid {
+            background-color: #101012;
+            background-image: 
+                linear-gradient(to right, rgba(245, 197, 24, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 197, 24, 0.08) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0b0b0c; }
+        ::-webkit-scrollbar-thumb { background: #232326; }
+        ::-webkit-scrollbar-thumb:hover { background: #f5c518; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-royal selection:text-obsidian">
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed top-24 right-4 z-[80] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. Sticky Navbar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-hairline transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 bg-royal flex items-center justify-center text-obsidian group-hover:bg-royalHover transition-colors">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display font-bold text-xl tracking-wide text-white uppercase">SEVEN KINGS</span>
+                        <span class="text-[10px] font-bold tracking-[0.22em] text-royal uppercase mt-0.5">PERDIZES · SP</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+                    <a href="#classicos" class="hover:text-white transition-colors">Os clássicos</a>
+                    <a href="#historia" class="hover:text-white transition-colors">Nossa história</a>
+                    <a href="#avaliacoes" class="hover:text-white transition-colors">Quem já provou</a>
+                    <a href="#localizacao" class="hover:text-white transition-colors">Como chegar</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart(true)" class="px-5 py-3 bg-royal hover:bg-royalHover text-obsidian font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 transition-colors">
+                        <span>Pedir agora</span>
+                        <span id="nav-cart-badge" class="hidden px-1.5 py-0.5 bg-obsidian text-royal text-[10px] font-bold">0</span>
+                        <span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Split Hero Section -->
+    <section id="inicio" class="pt-20 border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 py-12 lg:py-20 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 reveal active">
+                    <div class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-royal mb-6">
+                        <span class="w-8 h-[2px] bg-royal"></span>
+                        <span>PERDIZES, SP · R$ 60–80</span>
+                    </div>
+
+                    <h1 class="font-display font-bold uppercase text-6xl sm:text-7xl lg:text-[84px] leading-[0.92] tracking-tight mb-6">
+                        <span class="block text-white">BURGER DE</span>
+                        <span class="block text-white">REALEZA.</span>
+                        <span class="block text-royal">ALMA</span>
+                        <span class="block text-royal">MEDIEVAL.</span>
+                    </h1>
+
+                    <p class="text-zinc-400 text-base sm:text-lg max-w-md leading-relaxed mb-8">
+                        Hambúrgueres artesanais premiados, molhos exclusivos, ambiente temático e rock clássico de verdade no coração de Perdizes.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <button onclick="toggleCart(true)" class="px-7 py-4 bg-royal hover:bg-royalHover text-obsidian font-extrabold text-sm uppercase tracking-wider transition-colors">
+                            Ver cardápio & pedir ↗
+                        </button>
+                        <div class="flex items-center gap-2 text-xs font-semibold text-zinc-400 border border-hairline bg-surface px-4 py-3.5">
+                            <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+                            <span id="hero-status-text">Verificando horário...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Featured Photo + Rotating Seal -->
+                <div class="lg:col-span-6 relative reveal active">
+                    <div class="relative border border-hairline bg-surface overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85" 
+                             onerror="this.src='https://placehold.co/900x800/121214/f5c518?text=Camemburger+Seven+Kings'"
+                             alt="Camemburger - Seven Kings Perdizes" 
+                             class="w-full h-[380px] sm:h-[480px] lg:h-[520px] object-cover hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/50 via-transparent to-transparent"></div>
+
+                        <!-- Top-left Dark Tag -->
+                        <div class="absolute top-4 left-4 bg-obsidian/90 border border-hairline px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-white">
+                            01 / CAMEMBURGER
+                        </div>
+                    </div>
+
+                    <!-- Overlapping Rotating Circular Yellow Seal -->
+                    <div class="hidden sm:flex items-center justify-center w-28 h-28 md:w-32 md:h-32 bg-royal text-obsidian rounded-full absolute -bottom-6 -right-4 md:-right-6 shadow-2xl border-4 border-obsidian z-20">
+                        <svg class="w-full h-full animate-spin-slow" viewBox="0 0 120 120">
+                            <defs>
+                                <path id="sealPath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+                            </defs>
+                            <text fill="#0b0b0c" font-size="11.5" font-weight="800" letter-spacing="2.2">
+                                <textPath href="#sealPath" startOffset="0%">
+                                    • SABOR REAL • PERDIZES • SP
+                                </textPath>
+                            </text>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                                <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Thin Border Bar -->
+        <div class="border-t border-hairline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
+                <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-royal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span>R. Dr. Cândido Espinheira, 812 - Perdizes, São Paulo - SP</span>
+                </div>
+                <a href="#classicos" class="hover:text-royal transition-colors flex items-center gap-1.5 font-medium">
+                    <span>Role para explorar o reino</span>
+                    <span>↓</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Full-width Scrolling Yellow Marquee Ticker -->
+    <div class="bg-royal text-obsidian py-4 overflow-hidden border-b border-obsidian">
+        <div class="animate-marquee font-display font-bold uppercase text-2xl sm:text-3xl tracking-wide flex items-center gap-10">
+            <span>BURGER DE REALEZA</span><span>✳</span>
+            <span>SEM MISÉRIA</span><span>✳</span>
+            <span>ALMA MEDIEVAL</span><span>✳</span>
+            <span>PERDIZES</span><span>✳</span>
+            <span>CAMEMBURGER</span><span>✳</span>
+            <span>RAGNAR</span><span>✳</span>
+            <span>BURGER DE REALEZA</span><span>✳</span>
+            <span>SEM MISÉRIA</span><span>✳</span>
+            <span>ALMA MEDIEVAL</span><span>✳</span>
+            <span>PERDIZES</span><span>✳</span>
+            <span>CAMEMBURGER</span><span>✳</span>
+            <span>RAGNAR</span><span>✳</span>
+        </div>
+    </div>
+
+    <!-- 4. 3-Column Feature Menu Cards -->
+    <section id="classicos" class="py-24 border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-royal mb-3">É DE COMER COM OS OLHOS.</p>
+                    <h2 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-[0.95] text-white">
+                        O PRÓXIMO VÍCIO <br>
+                        TEM <span class="text-royal">TRONO.</span>
+                    </h2>
+                </div>
+                <div class="max-w-xs text-sm text-zinc-400">
+                    <p>Um gostinho dos clássicos mais pedidos da casa. Clique no <strong class="text-white">+</strong> para adicionar à sua sacola.</p>
+                    <button onclick="toggleCart(true)" class="mt-3 text-white font-bold border-b border-royal pb-0.5 hover:text-royal transition-colors inline-flex items-center gap-1">
+                        Ver sacola / pedido ↗
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 Cards Grid -->
+            <div class="grid md:grid-cols-3 gap-6" id="featured-burgers-grid">
+                <!-- Populated by JS -->
+            </div>
+
+            <p class="text-[11px] text-zinc-500 mt-8">
+                * Os preços exibidos neste cardápio interativo são ilustrativos para demonstração comercial. Consulte os valores oficiais na unidade de Perdizes.
+            </p>
+        </div>
+    </section>
+
+    <!-- 5. Split Story Section -->
+    <section id="historia" class="py-24 border-b border-hairline bg-surface/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Moody Interior Photo -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="border border-hairline bg-obsidian overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=85"
+                             onerror="this.src='https://placehold.co/900x700/121214/f5c518?text=Seven+Kings+Perdizes'"
+                             alt="Ambiente medieval e acolhedor Seven Kings Perdizes"
+                             class="w-full h-[380px] sm:h-[460px] object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+
+                <!-- Right Copy + 3 Feature Rows -->
+                <div class="lg:col-span-6 reveal">
+                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-royal mb-3">MUITO MAIS QUE UM BURGER.</p>
+                    <h2 class="font-display font-bold uppercase text-4xl sm:text-5xl lg:text-6xl leading-[0.95] text-white mb-6">
+                        AQUI, TODO MUNDO <br>
+                        <span class="text-royal">SENTA À MESA REAL.</span>
+                    </h2>
+
+                    <p class="text-zinc-400 text-base leading-relaxed mb-10">
+                        Em Perdizes, a Seven Kings une burgers artesanais suculentos, molhos exclusivos, cervejas especiais e atendimento nota 10 — em um salão aconchegante de tema medieval embalado por rock clássico.
+                    </p>
+
+                    <div class="space-y-6 border-t border-hairline pt-8">
+                        <!-- Row 1 -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 shrink-0 border border-royal/40 flex items-center justify-center text-royal">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-base">Sabor que chega reinando</h3>
+                                <p class="text-sm text-zinc-400 mt-0.5">Hambúrguer artesanal no ponto exato e combinações premiadas como o Camemburger e o Ragnar.</p>
+                            </div>
+                        </div>
+
+                        <!-- Row 2 -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 shrink-0 border border-royal/40 flex items-center justify-center text-royal">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6v6l4 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-base">Uma mesa, muitas histórias</h3>
+                                <p class="text-sm text-zinc-400 mt-0.5">Da primeira mordida até a Cheesecake de Frutas Vermelhas, uma experiência para compartilhar.</p>
+                            </div>
+                        </div>
+
+                        <!-- Row 3 -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 shrink-0 border border-royal/40 flex items-center justify-center text-royal">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-base">Atmosfera medieval & rock</h3>
+                                <p class="text-sm text-zinc-400 mt-0.5">Trilha sonora de rock clássico, serviço eficiente e o clima perfeito para jantar em Perdizes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Asymmetric 2-Column Photo Showcase -->
+    <section class="py-24 border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-royal mb-3">SEM FILTRO PRA FOME.</p>
+                    <h2 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-[0.95] text-white">
+                        CADA FOTO, <br>
+                        <span class="text-royal">UMA VONTADE.</span>
+                    </h2>
+                </div>
+                <p class="max-w-xs text-sm text-zinc-400">
+                    Porções generosas, batatas fritas crocantes e sobremesas artesanais para fechar o banquete.
+                </p>
+            </div>
+
+            <!-- 2-Column Grid of Large Overlay Cards -->
+            <div class="grid md:grid-cols-2 gap-6" id="showcase-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Reviews Section -->
+    <section id="avaliacoes" class="py-24 border-b border-hairline bg-surface/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 reveal">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-royal mb-3">QUEM JÁ SENTOU, CONTA.</p>
+                    <h2 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-[0.95] text-white">
+                        O SABOR FICA. <br>
+                        <span class="text-royal">A VONTADE DE VOLTAR TAMBÉM.</span>
+                    </h2>
+                </div>
+
+                <!-- Right-aligned Huge Score -->
+                <div class="md:text-right">
+                    <div class="font-display font-bold text-6xl sm:text-7xl leading-none text-white">
+                        4,7 <span class="text-2xl sm:text-3xl text-zinc-500">/ 5</span>
+                    </div>
+                    <p class="text-xs font-bold text-royal mt-2 flex md:justify-end items-center gap-1.5">
+                        <span>★</span>
+                        <span class="text-zinc-300">729 avaliações no Google</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2-Column Quote Cards -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Review 1 -->
+                <div class="reveal p-8 sm:p-10 bg-obsidian border border-hairline flex flex-col justify-between">
+                    <div>
+                        <div class="font-display text-6xl text-royal leading-none mb-4">“</div>
+                        <p class="text-zinc-200 text-base sm:text-lg leading-relaxed mb-8">
+                            A experiência foi muito boa. O hambúrguer estava excelente, com produtos muito frescos e extremamente saborosos e nos pontos solicitados, além do atendimento que foi incrível do início ao fim. O ambiente também é muito agradável, bonito, aconchegante e o rock clássico deixou tudo mais interessante.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-6 border-t border-hairline">
+                        <div class="w-10 h-10 rounded-full bg-surface border border-hairline flex items-center justify-center font-bold text-royal">
+                            J
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-sm">Julyana Anjos</p>
+                            <p class="text-xs text-zinc-500">Local Guide · Avaliação no Google</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="reveal p-8 sm:p-10 bg-obsidian border border-hairline flex flex-col justify-between" style="transition-delay: 100ms;">
+                    <div>
+                        <div class="font-display text-6xl text-royal leading-none mb-4">“</div>
+                        <p class="text-zinc-200 text-base sm:text-lg leading-relaxed mb-8">
+                            Que experiência fantástica o jantar na Seven Kings de Perdizes. Durante nossa estadia em São Paulo para a CCXP e curtir a cidade não podia deixar de ter a primeira experiência com a hamburgueria. O Camemburger é fenomenal.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-6 border-t border-hairline">
+                        <div class="w-10 h-10 rounded-full bg-surface border border-hairline flex items-center justify-center font-bold text-royal">
+                            R
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-sm">Rodrigo Pontes</p>
+                            <p class="text-xs text-zinc-500">Local Guide · Avaliação no Google</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Location Section -->
+    <section id="localizacao" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Info -->
+                <div class="lg:col-span-6 reveal">
+                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-royal mb-3">JÁ SABE ONDE REINAR.</p>
+                    <h2 class="font-display font-bold uppercase text-4xl sm:text-6xl leading-[0.95] text-white mb-6">
+                        O NOSSO REINO <br>
+                        <span class="text-royal">É EM PERDIZES.</span>
+                    </h2>
+
+                    <div class="space-y-6 my-8">
+                        <div class="flex items-start gap-4">
+                            <svg class="w-5 h-5 text-royal shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <div>
+                                <p class="font-bold text-white">R. Dr. Cândido Espinheira, 812</p>
+                                <p class="text-sm text-zinc-400">Perdizes, São Paulo - SP, 05004-000</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <svg class="w-5 h-5 text-royal shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <div>
+                                <p class="font-bold text-white">(11) 3862-4453</p>
+                                <p class="text-xs text-zinc-400 mt-1">Seg: 12h–15h e 18h–23h · Ter–Sáb: 12h–23h · Dom: 17h–22h</p>
+                            </div>
+                        </div>
+
+                        <div class="inline-flex items-center gap-2 px-3.5 py-2 border border-hairline bg-surface text-xs font-bold">
+                            <span id="loc-status-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+                            <span id="loc-status-text" class="text-zinc-300">Verificando...</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+C%C3%A2ndido+Espinheira,+812+-+Perdizes,+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener noreferrer" class="px-7 py-4 bg-royal hover:bg-royalHover text-obsidian font-extrabold text-sm uppercase tracking-wider transition-colors inline-flex items-center gap-2">
+                            <span>Traçar minha rota</span>
+                            <span>↗</span>
+                        </a>
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="px-7 py-4 bg-transparent hover:bg-surface border border-hairline text-white font-bold text-sm uppercase tracking-wider transition-colors inline-flex items-center gap-2">
+                            <span>Instagram da casa</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Dark Architectural Grid Map Graphic -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="relative arch-grid border border-hairline h-[380px] sm:h-[420px] p-6 flex flex-col justify-between overflow-hidden group">
+                        <!-- Watermark -->
+                        <div class="font-display font-bold uppercase text-6xl sm:text-8xl text-white/[0.04] leading-none select-none pointer-events-none">
+                            PERDIZES
+                        </div>
+
+                        <!-- Center Pin -->
+                        <div class="flex items-center justify-center gap-3 my-auto">
+                            <div class="w-12 h-12 rounded-full bg-royal/15 border border-royal flex items-center justify-center text-royal animate-pulse">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                            </div>
+                            <div class="font-display font-bold uppercase text-2xl sm:text-3xl leading-none text-royal">
+                                SEVEN KINGS <br>
+                                <span class="text-white text-lg">PERDIZES</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Clickable Address Card -->
+                        <a href="https://www.google.com/maps/search/?api=1&query=R.+Dr.+C%C3%A2ndido+Espinheira,+812+-+Perdizes,+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener noreferrer" class="bg-obsidian/95 border border-hairline hover:border-royal p-5 flex items-center justify-between transition-colors">
+                            <div>
+                                <p class="font-bold text-white text-sm">R. Dr. Cândido Espinheira, 812</p>
+                                <p class="text-xs text-zinc-400 mt-0.5">Nos vemos no reino.</p>
+                            </div>
+                            <span class="text-royal font-bold text-xl group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Full-width Vibrant Yellow CTA Banner -->
+    <section class="bg-royal text-obsidian py-24 px-4 text-center">
+        <div class="max-w-4xl mx-auto reveal">
+            <p class="text-xs font-extrabold uppercase tracking-[0.25em] mb-4">MENOS SCROLL. MAIS BURGER.</p>
+            <h2 class="font-display font-bold uppercase text-5xl sm:text-7xl lg:text-[90px] leading-[0.9] tracking-tight">
+                <span class="block text-obsidian">BATEU A FOME?</span>
+                <span class="block text-outline-dark mt-1">SENTA NO TRONO.</span>
+            </h2>
+            <button onclick="toggleCart(true)" class="mt-10 px-9 py-4 bg-obsidian hover:bg-zinc-900 text-royal font-extrabold text-sm uppercase tracking-wider inline-flex items-center gap-2 transition-colors">
+                <span>Fazer pedido / Ver sacola</span>
+                <span>↗</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- 10. Clean Footer -->
+    <footer class="bg-obsidian border-t border-hairline py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-royal flex items-center justify-center text-obsidian">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                    </svg>
+                </div>
+                <span class="font-display font-bold uppercase text-white tracking-wider">SEVEN KINGS · PERDIZES</span>
+            </div>
+            <p class="text-xs text-zinc-500 text-center sm:text-right">
+                R. Dr. Cândido Espinheira, 812 - Perdizes, São Paulo - SP · (11) 3862-4453
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating Yellow Shopping Bag Button -->
+    <button id="floating-bag-btn" onclick="toggleCart(true)" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-royal hover:bg-royalHover text-obsidian rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-105" aria-label="Abrir sacola">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+        </svg>
+        <span id="floating-bag-count" class="hidden absolute -top-1 -right-1 w-6 h-6 rounded-full bg-obsidian border-2 border-royal text-royal text-xs font-extrabold flex items-center justify-center">0</span>
+    </button>
+
+    <!-- Slide-over Order Drawer -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-obsidian border-l border-hairline z-[70] transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-hairline flex items-center justify-between">
+            <div>
+                <h3 class="font-display font-bold uppercase text-2xl text-white">Sua Sacola</h3>
+                <p class="text-xs text-zinc-400">Seven Kings · Perdizes (SP)</p>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 text-zinc-400 hover:text-royal transition-colors" aria-label="Fechar sacola">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            <!-- Cart Items -->
+            <div id="cart-items-list" class="space-y-3"></div>
+
+            <!-- Quick Add Suggestion -->
+            <div class="pt-4 border-t border-hairline">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-royal mb-3">Completar o banquete</p>
+                <div class="flex items-center justify-between p-3 bg-surface border border-hairline">
+                    <div>
+                        <p class="text-sm font-bold text-white">Batata Frita Clássica</p>
+                        <p class="text-xs text-zinc-400">Porção generosa · R$ 28,90</p>
+                    </div>
+                    <button onclick="addToCart('batata-classica')" class="px-3 py-1.5 bg-royal text-obsidian font-extrabold text-xs hover:bg-royalHover transition-colors">+ ADD</button>
+                </div>
+            </div>
+
+            <!-- Mode Selector -->
+            <div class="pt-4 border-t border-hairline">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-royal mb-3">Modalidade</p>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="setOrderMode('Entrega')" data-mode="Entrega" class="mode-btn py-2.5 text-xs font-bold uppercase border border-royal bg-royal text-obsidian">Entrega</button>
+                    <button onclick="setOrderMode('Retirada')" data-mode="Retirada" class="mode-btn py-2.5 text-xs font-bold uppercase border border-hairline bg-surface text-zinc-300 hover:border-royal">Retirada</button>
+                    <button onclick="setOrderMode('Salão')" data-mode="Salão" class="mode-btn py-2.5 text-xs font-bold uppercase border border-hairline bg-surface text-zinc-300 hover:border-royal">Salão</button>
+                </div>
+            </div>
+
+            <!-- Notes -->
+            <div>
+                <label for="order-notes" class="block text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400 mb-2">Ponto da carne / Observações</label>
+                <textarea id="order-notes" rows="2" placeholder="Ex: Camemburger ao ponto, sem cebola..." class="w-full bg-surface border border-hairline focus:border-royal focus:outline-none p-3 text-sm text-white placeholder-zinc-600 resize-none"></textarea>
+            </div>
+        </div>
+
+        <div class="p-5 border-t border-hairline bg-surface space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-zinc-400 uppercase tracking-wider font-semibold">Subtotal estimado</span>
+                <span id="cart-subtotal" class="font-display font-bold text-3xl text-royal">R$ 0,00</span>
+            </div>
+            <button onclick="sendOrderWhatsApp()" class="w-full py-4 bg-royal hover:bg-royalHover text-obsidian font-extrabold text-sm uppercase tracking-wider transition-colors">
+                Enviar Pedido no WhatsApp ↗
+            </button>
+            <button onclick="copyOrderText()" class="w-full py-2.5 bg-transparent hover:bg-obsidian border border-hairline text-zinc-300 font-semibold text-xs uppercase tracking-wider transition-colors">
+                Copiar Resumo do Pedido
+            </button>
+        </div>
+    </aside>
+
+    <!-- Scripts -->
+    <script>
+        // Catálogo Seven Kings (Preços ilustrativos)
+        const catalog = [
+            {
+                id: 'camemburger',
+                section: 'featured',
+                tag: 'CAMEMBURGER',
+                title: 'O mais famoso da casa',
+                desc: 'Blend artesanal suculento com o lendário queijo camembert empanado derretendo.',
+                price: 62.90,
+                image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'ragnar',
+                section: 'featured',
+                tag: 'HAMBÚRGUER RAGNAR',
+                title: 'Fogo, bacon e crocância',
+                desc: 'Blend nobre, fatias de bacon crocante, onion ring dourada e molho especial.',
+                price: 58.90,
+                image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'rei-alexandre',
+                section: 'featured',
+                tag: 'REI ALEXANDRE, O GRANDE',
+                title: 'Nobreza em cada mordida',
+                desc: 'Com couve crispy crocante, queijo derretido e pão de cará artesanal.',
+                price: 59.90,
+                image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'batata-cheddar',
+                section: 'showcase',
+                tag: 'PORÇÃO GENEROSA',
+                title: 'Batata com Cheddar & Bacon',
+                desc: 'Fritas crocantes cobertas com cheddar cremoso e bacon sequinho.',
+                price: 38.90,
+                image: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=1000&q=80'
+            },
+            {
+                id: 'cheesecake',
+                section: 'showcase',
+                tag: 'SOBREMESA REAL',
+                title: 'Cheesecake de Frutas Vermelhas',
+                desc: 'Cremosa cheesecake artesanal com calda generosa de frutas vermelhas.',
+                price: 34.90,
+                image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=1000&q=80'
+            },
+            {
+                id: 'aneis-cebola',
+                section: 'showcase',
+                tag: 'CROCANTE NA HORA',
+                title: 'Anéis de Cebola Empanados',
+                desc: 'Onion rings empanadas na casa com molho exclusivo.',
+                price: 32.90,
+                image: 'https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=1000&q=80'
+            },
+            {
+                id: 'torta-morgana',
+                section: 'showcase',
+                tag: 'CHOCOLATE & SORVETE',
+                title: 'Torta Morgana',
+                desc: 'Torta de chocolate intensa servida com sorvete cremoso.',
+                price: 36.90,
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80'
+            },
+            {
+                id: 'batata-classica',
+                section: 'extra',
+                tag: 'ACOMPANHAMENTO',
+                title: 'Batata Frita Clássica',
+                desc: 'Porção generosa de batatas douradas e crocantes.',
+                price: 28.90,
+                image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        let cart = [];
+        let orderMode = 'Entrega';
+
+        function brl(v) {
+            return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Render Featured 3-Column Burgers
+        function renderFeatured() {
+            const container = document.getElementById('featured-burgers-grid');
+            const items = catalog.filter(i => i.section === 'featured');
+            container.innerHTML = items.map(item => `
+                <article class="bg-surface border border-hairline hover:border-royal/50 transition-colors flex flex-col reveal">
+                    <div class="relative overflow-hidden aspect-square bg-obsidian">
+                        <img src="${item.image}"
+                             onerror="this.src='https://placehold.co/700x700/121214/f5c518?text=${encodeURIComponent(item.tag)}'"
+                             alt="${item.tag}"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        <button onclick="addToCart('${item.id}')" class="absolute bottom-3 right-3 w-11 h-11 bg-royal hover:bg-royalHover text-obsidian font-extrabold text-2xl flex items-center justify-center transition-colors shadow-lg" aria-label="Adicionar ${item.tag}">
+                            +
+                        </button>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-royal mb-2">${item.tag}</p>
+                            <h3 class="font-display font-bold uppercase text-2xl text-white mb-2">${item.title}</h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed">${item.desc}</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between">
+                            <span class="font-bold text-white">${brl(item.price)}</span>
+                            <button onclick="addToCart('${item.id}')" class="text-xs font-bold uppercase tracking-wider text-royal hover:text-white transition-colors">Adicionar →</button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Render 2-Column Showcase Cards
+        function renderShowcase() {
+            const container = document.getElementById('showcase-grid');
+            const items = catalog.filter(i => i.section === 'showcase');
+            container.innerHTML = items.map(item => `
+                <article class="relative border border-hairline overflow-hidden group h-[320px] sm:h-[360px] bg-surface reveal">
+                    <img src="${item.image}"
+                         onerror="this.src='https://placehold.co/900x600/121214/f5c518?text=${encodeURIComponent(item.title)}'"
+                         alt="${item.title}"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between gap-4">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-royal mb-1">${item.tag}</p>
+                            <h3 class="font-display font-bold uppercase text-2xl sm:text-3xl text-white leading-none">${item.title}</h3>
+                            <p class="text-xs text-zinc-300 mt-2">${brl(item.price)}</p>
+                        </div>
+                        <button onclick="addToCart('${item.id}')" class="w-11 h-11 shrink-0 bg-royal hover:bg-royalHover text-obsidian font-extrabold text-2xl flex items-center justify-center transition-colors" aria-label="Adicionar ${item.title}">
+                            +
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function showToast(text) {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'px-4 py-3 bg-obsidian border border-royal text-white text-xs font-bold uppercase tracking-wider shadow-2xl transform translate-x-full transition-transform duration-300 flex items-center gap-2';
+            el.innerHTML = `<span class="text-royal">★</span> <span>${text}</span>`;
+            box.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('translate-x-full'));
+            setTimeout(() => {
+                el.classList.add('translate-x-full');
+                setTimeout(() => el.remove(), 300);
+            }, 2500);
+        }
+
+        function addToCart(id) {
+            const item = catalog.find(i => i.id === id);
+            if (!item) return;
+            const existing = cart.find(i => i.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...item, qty: 1 });
+            updateCartUI();
+            showToast(`${item.title} adicionado!`);
+        }
+
+        function updateQty(id, delta) {
+            const existing = cart.find(i => i.id === id);
+            if (!existing) return;
+            existing.qty += delta;
+            if (existing.qty <= 0) cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        }
+
+        function removeItem(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        }
+
+        function setOrderMode(mode) {
+            orderMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                if (btn.dataset.mode === mode) {
+                    btn.className = 'mode-btn py-2.5 text-xs font-bold uppercase border border-royal bg-royal text-obsidian';
+                } else {
+                    btn.className = 'mode-btn py-2.5 text-xs font-bold uppercase border border-hairline bg-surface text-zinc-300 hover:border-royal';
+                }
+            });
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cart-items-list');
+            const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
+            const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+            document.getElementById('cart-subtotal').textContent = brl(subtotal);
+
+            const navBadge = document.getElementById('nav-cart-badge');
+            const floatBadge = document.getElementById('floating-bag-count');
+            if (totalQty > 0) {
+                navBadge.textContent = totalQty;
+                navBadge.classList.remove('hidden');
+                floatBadge.textContent = totalQty;
+                floatBadge.classList.remove('hidden');
+            } else {
+                navBadge.classList.add('hidden');
+                floatBadge.classList.add('hidden');
+            }
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div class="p-6 border border-hairline bg-surface text-center">
+                        <p class="text-sm font-bold text-white">Sua sacola está vazia</p>
+                        <p class="text-xs text-zinc-400 mt-1">Clique no botão + nos cards para montar seu pedido.</p>
+                    </div>
+                `;
+            } else {
+                list.innerHTML = cart.map(item => `
+                    <div class="p-3 bg-surface border border-hairline flex items-center gap-3">
+                        <img src="${item.image}" alt="${item.title}" class="w-14 h-14 object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-bold text-white truncate">${item.title}</p>
+                            <p class="text-xs text-royal font-semibold">${brl(item.price)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 border border-hairline bg-obsidian text-white font-bold text-xs hover:border-royal">-</button>
+                                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                                <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 border border-hairline bg-obsidian text-white font-bold text-xs hover:border-royal">+</button>
+                                <button onclick="removeItem('${item.id}')" class="ml-auto text-[11px] text-zinc-500 hover:text-red-400 underline">Remover</button>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-white whitespace-nowrap">${brl(item.price * item.qty)}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function buildOrderSummary() {
+            const notes = document.getElementById('order-notes').value.trim();
+            const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+            const lines = cart.map(i => `• ${i.qty}x ${i.title} (${brl(i.price * i.qty)})`);
+            let msg = `Olá, Seven Kings Perdizes! Gostaria de fazer um pedido:\n\n`;
+            msg += `Modalidade: ${orderMode}\n\n`;
+            msg += `Itens:\n${lines.join('\n')}\n\n`;
+            if (notes) msg += `Observações: ${notes}\n\n`;
+            msg += `Subtotal estimado: ${brl(total)}`;
+            return msg;
+        }
+
+        function sendOrderWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Adicione pelo menos um item.');
+                return;
+            }
+            const url = `https://wa.me/551138624453?text=${encodeURIComponent(buildOrderSummary())}`;
+            window.open(url, '_blank');
+        }
+
+        function copyOrderText() {
+            if (cart.length === 0) {
+                showToast('Sua sacola está vazia.');
+                return;
+            }
+            const ta = document.createElement('textarea');
+            ta.value = buildOrderSummary();
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Resumo do pedido copiado!');
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // Horário em tempo real (America/Sao_Paulo)
+        // Segunda: 12h–15h e 18h–23h | Terça–Sábado: 12h–23h | Domingo: 17h–22h
+        function updateOpenStatus() {
+            try {
+                const parts = new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'America/Sao_Paulo',
+                    weekday: 'short',
+                    hour: 'numeric',
+                    minute: 'numeric',
+                    hour12: false
+                }).formatToParts(new Date());
+
+                const day = parts.find(p => p.type === 'weekday').value;
+                const hour = parseInt(parts.find(p => p.type === 'hour').value, 10);
+                const minute = parseInt(parts.find(p => p.type === 'minute').value, 10);
+                const mins = hour * 60 + minute;
+
+                let isOpen = false;
+                let note = '';
+
+                if (day === 'Mon') {
+                    if (mins >= 12 * 60 && mins < 15 * 60) { isOpen = true; note = 'Fecha às 15h'; }
+                    else if (mins >= 18 * 60 && mins < 23 * 60) { isOpen = true; note = 'Fecha às 23h'; }
+                } else if (day === 'Sun') {
+                    if (mins >= 17 * 60 && mins < 22 * 60) { isOpen = true; note = 'Fecha às 22h'; }
+                } else {
+                    if (mins >= 12 * 60 && mins < 23 * 60) { isOpen = true; note = 'Fecha às 23h'; }
+                }
+
+                const label = isOpen ? `Aberto agora · ${note}` : 'Fechado no momento';
+                const dotClass = isOpen ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse' : 'w-2 h-2 rounded-full bg-rose-500';
+                const textClass = isOpen ? 'text-emerald-400' : 'text-rose-400';
+
+                ['hero-status', 'loc-status'].forEach(prefix => {
+                    const dot = document.getElementById(`${prefix}-dot`);
+                    const text = document.getElementById(`${prefix}-text`);
+                    if (dot && text) {
+                        dot.className = dotClass;
+                        text.textContent = label;
+                        text.className = textClass;
+                    }
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFeatured();
+            renderShowcase();
+            updateCartUI();
+            updateOpenStatus();
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
